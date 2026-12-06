@@ -72,3 +72,15 @@ def test_capacity_outlier():
     result = clean_cycle_data(df)
 
     assert result.loc[2, "capacity_ah"] == pytest.approx(4.8)
+
+def test_resistance_growth_multiple_cells():
+    df = pd.DataFrame({
+        "cell_id": ["C01", "C01", "C02", "C02"],
+        "cycle": [0, 100, 0, 100],
+        "internal_resistance_mohm": [10, 15, 20, 25]
+    })
+
+    result = resistance_growth(df)
+
+    assert result["C01"] == pytest.approx(50.0)
+    assert result["C02"] == pytest.approx(25.0)

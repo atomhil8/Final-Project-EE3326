@@ -1,4 +1,51 @@
 """Unit tests for cellcheck.data_pipeline."""
-import pytest
 
-# Author: <member name>
+import pytest
+import pandas as pd
+import numpy as np
+
+from cellcheck.data_pipeline import (
+    clean_cycle_data,
+    resistance_growth
+)
+
+# Author: Sean-Michael King
+
+
+def test_remove_duplicates():
+    df = pd.DataFrame({
+        "cell_id": ["C01", "C01", "C01"],
+        "cycle": [0, 0, 100],
+        "capacity_ah": [5.0, 5.0, 4.8],
+        "internal_resistance_mohm": [10, 10, 12]
+    })
+
+    result = clean_cycle_data(df)
+
+    assert len(result) == 2
+
+
+def test_missing_values():
+    df = pd.DataFrame({
+        "cell_id": ["C01", "C01", "C01"],
+        "cycle": [0, 100, 200],
+        "capacity_ah": [5.0, np.nan, 4.8],
+        "internal_resistance_mohm": [10, np.nan, 12]
+    })
+
+    result = clean_cycle_data(df)
+
+    assert result.loc[1, "capacity_ah"] == pytest.approx(4.9)
+    assert result.loc[1, "internal_resistance_mohm"] == pytest.approx(11)
+
+
+def test_resistance_growth():
+    df = pd.DataFrame({
+        "cell_id": ["C01", "C01"],
+        "cycle": [0, 100],
+        "internal_resistance_mohm": [10, 15]
+    })
+
+    result = resistance_growth(df)
+
+    assert result["C01"] == pytest.approx(50.0)

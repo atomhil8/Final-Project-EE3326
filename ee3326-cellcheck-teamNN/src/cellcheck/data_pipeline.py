@@ -1,10 +1,6 @@
 import pandas as pd
 import numpy as np
-from cellcheck.data_pipeline import (
-    clean_cycle_data,
-    resistance_growth,
-    soh_pivot
-)
+from .basics import soh_percent, health_status
 
 def load_cycle_data(path):
     """Load battery cycle measurements from a CSV file."""
@@ -97,12 +93,3 @@ def soh_pivot(df, cells_df, every=100):
         columns="cell_id",
         values="soh"
     )
-def test_invalid_cycle_interval():
-    df = pd.DataFrame()
-    cells_df = pd.DataFrame()
-
-    with pytest.raises(ValueError):
-        soh_pivot(df, cells_df, every=0)
-
-    with pytest.raises(ValueError):
-        soh_pivot(df, cells_df, every=-100)

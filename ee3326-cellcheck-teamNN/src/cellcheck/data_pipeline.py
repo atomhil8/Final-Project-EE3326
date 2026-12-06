@@ -3,10 +3,11 @@ import numpy as np
 from .basics import soh_percent, health_status
 
 def load_cycle_data(path):
+    """Load battery cycle measurements from a CSV file."""
     return pd.read_csv(path)
 
-
 def clean_cycle_data(df):
+    """Remove duplicates and outliers, and repair missing measurements."""
     out = df.drop_duplicates().copy()
 
     cols = ["capacity_ah", "internal_resistance_mohm"]
@@ -34,6 +35,7 @@ def clean_cycle_data(df):
 
 
 def latest_status(df, cells_df):
+    """Calculate the latest state of health and status for each cell."""
     last = df.loc[df.groupby("cell_id")["cycle"].idxmax()]
 
     out = last.merge(cells_df, on="cell_id", how="left")
@@ -52,6 +54,7 @@ def latest_status(df, cells_df):
 
 
 def chemistry_summary(status_df):
+    """Summarize battery health and resistance by chemistry."""
     return status_df.groupby("chemistry").agg(
         n_cells=("cell_id", "count"),
         mean_soh=("soh_pct", "mean"),
@@ -61,6 +64,7 @@ def chemistry_summary(status_df):
 
 
 def resistance_growth(df):
+    """Calculate the percentage increase in resistance for each cell."""
     ordered = df.sort_values("cycle")
 
     first = ordered.groupby("cell_id")["internal_resistance_mohm"].first()
@@ -69,8 +73,8 @@ def resistance_growth(df):
 
     return 100 * (last - first) / first
 
-
 def soh_pivot(df, cells_df, every=100):
+    """Create a table of battery state of health at selected cycle intervals."""
     tmp = df.merge(
         cells_df[["cell_id", "nominal_capacity_ah"]],
         on="cell_id"

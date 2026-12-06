@@ -49,3 +49,13 @@ def test_resistance_growth():
     result = resistance_growth(df)
 
     assert result["C01"] == pytest.approx(50.0)
+    
+def test_invalid_cycle_interval():
+    df = pd.DataFrame()
+    cells_df = pd.DataFrame()
+
+    with pytest.raises(ValueError):
+        soh_pivot(df, cells_df, every=0)
+
+    with pytest.raises(ValueError):
+        soh_pivot(df, cells_df, every=-100)

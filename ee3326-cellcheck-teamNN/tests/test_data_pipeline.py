@@ -6,7 +6,8 @@ import numpy as np
 
 from cellcheck.data_pipeline import (
     clean_cycle_data,
-    resistance_growth
+    resistance_growth,
+    soh_pivot
 )
 
 # Author: Sean-Michael King

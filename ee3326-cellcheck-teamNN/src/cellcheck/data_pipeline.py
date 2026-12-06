@@ -75,6 +75,10 @@ def resistance_growth(df):
 
 def soh_pivot(df, cells_df, every=100):
     """Create a table of battery state of health at selected cycle intervals."""
+
+    if every <= 0:
+        raise ValueError("Cycle interval must be positive")
+
     tmp = df.merge(
         cells_df[["cell_id", "nominal_capacity_ah"]],
         on="cell_id"

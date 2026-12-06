@@ -60,3 +60,15 @@ def test_invalid_cycle_interval():
 
     with pytest.raises(ValueError):
         soh_pivot(df, cells_df, every=-100)
+        
+def test_capacity_outlier():
+    df = pd.DataFrame({
+        "cell_id": ["C01"] * 5,
+        "cycle": [0, 100, 200, 300, 400],
+        "capacity_ah": [5.0, 4.9, 20.0, 4.7, 4.6],
+        "internal_resistance_mohm": [10, 11, 12, 13, 14]
+    })
+
+    result = clean_cycle_data(df)
+
+    assert result.loc[2, "capacity_ah"] == pytest.approx(4.8)

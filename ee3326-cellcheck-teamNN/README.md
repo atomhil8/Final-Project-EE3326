@@ -14,7 +14,7 @@ NCA cells and battery packs.
 | Sean-Michael King | Sean-Michaels | Data Engineer |
 | Fidel Salazar | salazarfidel370 | Numerical Methods Lead |
 | Asaiah Hubbard | asaiahhubbard-ux | Software Architect (OOP Lead) |
-| Marco Rueda |  | Quality & Documentation Lead |
+| Marco Rueda | MRueda05 | Quality & Documentation Lead |
 
 ## Install
 

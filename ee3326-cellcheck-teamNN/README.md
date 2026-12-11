@@ -89,3 +89,5 @@ tests/             Team pytest suite
 ```
 
 ## Video
+
+[Watch the CellCheck project video](https://1drv.ms/v/c/0d1ab15d43f71df8/IQBDPa_3r845RZ975mNWMGZpAfatyRrwQqRtscRSPFYA-xc?e=Pojac0)
